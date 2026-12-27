@@ -13,7 +13,10 @@ import { Skeleton } from '@/components/ui/Skeleton';
 
 // undraw 일러스트는 클라이언트에서만 렌더 (class component, SSR 안전성 확보)
 const UndrawConversation = dynamic(
-  () => import('react-undraw-illustrations').then((m) => m.UndrawConversation),
+  () =>
+    import(/* webpackChunkName: "undraw" */ 'react-undraw-illustrations/lib/components/UndrawConversation/UndrawConversation.js')
+      .then((m) => m.default)
+      .catch(() => () => null),
   { ssr: false }
 );
 

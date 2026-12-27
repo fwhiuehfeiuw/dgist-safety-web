@@ -12,12 +12,18 @@ import SectionWrapper from '@/components/layout/SectionWrapper';
 import SectionHeader from '@/components/layout/SectionHeader';
 
 const UndrawSafe = dynamic(
-  () => import('react-undraw-illustrations').then((m) => m.UndrawSafe),
+  () =>
+    import(/* webpackChunkName: "undraw" */ 'react-undraw-illustrations/lib/components/UndrawSafe/UndrawSafe.js')
+      .then((m) => m.default)
+      .catch(() => () => null),
   { ssr: false }
 );
 
 const UndrawAgreement = dynamic(
-  () => import('react-undraw-illustrations').then((m) => m.UndrawAgreement),
+  () =>
+    import(/* webpackChunkName: "undraw" */ 'react-undraw-illustrations/lib/components/UndrawAgreement/UndrawAgreement.js')
+      .then((m) => m.default)
+      .catch(() => () => null),
   { ssr: false }
 );
 
