@@ -10,7 +10,10 @@ import SectionWrapper from '@/components/layout/SectionWrapper';
 import SectionHeader from '@/components/layout/SectionHeader';
 
 const UndrawAddress = dynamic(
-  () => import('react-undraw-illustrations').then((m) => m.UndrawAddress),
+  () =>
+    import(/* webpackChunkName: "undraw" */ 'react-undraw-illustrations/lib/components/UndrawAddress/UndrawAddress.js')
+      .then((m) => m.default)
+      .catch(() => () => null),
   { ssr: false }
 );
 

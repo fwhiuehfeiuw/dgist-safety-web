@@ -9,7 +9,10 @@ import SectionWrapper, { SectionTitle } from '@/components/layout/SectionWrapper
 import { translations } from '@/lib/i18n';
 
 const UndrawWelcome = dynamic(
-  () => import('react-undraw-illustrations').then((m) => m.UndrawWelcome),
+  () =>
+    import(/* webpackChunkName: "undraw" */ 'react-undraw-illustrations/lib/components/UndrawWelcome/UndrawWelcome.js')
+      .then((m) => m.default)
+      .catch(() => () => null),
   { ssr: false }
 );
 

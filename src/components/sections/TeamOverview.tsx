@@ -10,7 +10,10 @@ import SectionWrapper from '@/components/layout/SectionWrapper';
 import SectionHeader from '@/components/layout/SectionHeader';
 
 const UndrawTeamSpirit = dynamic(
-  () => import('react-undraw-illustrations').then((m) => m.UndrawTeamSpirit),
+  () =>
+    import(/* webpackChunkName: "undraw" */ 'react-undraw-illustrations/lib/components/UndrawTeamSpirit/UndrawTeamSpirit.js')
+      .then((m) => m.default)
+      .catch(() => () => null),
   { ssr: false }
 );
 
